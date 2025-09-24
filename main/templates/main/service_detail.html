@@ -116,6 +116,38 @@
         </div>
       </div>
       
+      {% if service.project_videos %}
+      <div class="showcase-section">
+        <div class="section-header">
+          <h3>Project Showcase</h3>
+          <div class="section-divider">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        
+        <div class="projects-grid">
+          {% for video in service.project_videos %}
+          <div class="project-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+            <a href="https://www.youtube.com/watch?v={{ video.video_id }}" target="_blank" class="project-link">
+              <div class="project-image">
+                <img src="https://img.youtube.com/vi/{{ video.video_id }}/maxresdefault.jpg" alt="{{ video.title }}" onerror="this.src='https://img.youtube.com/vi/{{ video.video_id }}/hqdefault.jpg'">
+                <div class="play-overlay">
+                  <i class="fas fa-play-circle"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>{{ video.title }}</h4>
+                <p>{{ video.description }}</p>
+              </div>
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
       <div class="cta-section">
         <h3>Ready to get started?</h3>
         <p>Let's discuss how {{ service.title }} can help your business grow.</p>

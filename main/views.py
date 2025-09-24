@@ -146,6 +146,16 @@ def service_detail(request, service_slug):
                 {'name': 'PyQt', 'icon': 'fab fa-python'},
                 {'name': 'Tkinter', 'icon': 'fab fa-python'},
                 {'name': 'Electron', 'icon': 'fab fa-electron'}
+            ],
+            'project_videos' : [
+                {'url':'https://www.youtube-nocookie.com/embed/Qt5NNUIeNno',
+                 'video_id':'0vsuc79AFNY',
+                 'title':"OPD Management System ",
+                 "description":"Streamline your clinic operations with our comprehensive OPD Management System! This video demonstrates all key features including patient registration, family management, digital prescriptions, inventory tracking, and detailed reporting."},
+                {'url':'https://www.youtube-nocookie.com/embed/90z0yErFAZM',
+                'title':"Invoice pdf parser",
+                'video_id':'atbnblspOSc',
+                "description":"Successfully developed a Python-based application to automate the extraction of data from invoice PDFs into an Excel file."},
             ]
         },
         # Add these to the services_data dictionary
@@ -173,6 +183,16 @@ def service_detail(request, service_slug):
                 {'name': 'TensorFlow', 'icon': 'fas fa-brain'},
                 {'name': 'Selenium', 'icon': 'fab fa-firefox'},
                 {'name': 'Pandas', 'icon': 'fas fa-table'}
+            ],
+            'project_videos' : [
+                {'url':'https://www.youtube-nocookie.com/embed/Qt5NNUIeNno',
+                 'video_id':'K0qYUu0v3xs',
+                 'title':"Flipkart Automation",
+                 "description":"Automated OTP reading and Invoices downloading from flipkart"},
+                # {'url':'https://www.youtube-nocookie.com/embed/90z0yErFAZM',
+                # 'title':"Daily current affairs Bot",
+                # 'video_id':'90z0yErFAZM',
+                # "description":"Current affairs bot for competitive academy"},
             ]
         },
         'data-scraping-mining': {
@@ -247,6 +267,16 @@ def service_detail(request, service_slug):
                 {'name': 'Telegram API', 'icon': 'fab fa-telegram'},
                 {'name': 'Webhooks', 'icon': 'fas fa-plug'},
                 {'name': 'Databases', 'icon': 'fas fa-database'}
+            ],
+            'project_videos' : [
+                {'url':'https://www.youtube-nocookie.com/embed/Qt5NNUIeNno',
+                 'video_id':'Qt5NNUIeNno',
+                 'title':"Flight booking bot",
+                 "description":"Created Flights Inquiry Telegram bot. To automate the lead generation process"},
+                {'url':'https://www.youtube-nocookie.com/embed/90z0yErFAZM',
+                'title':"Daily current affairs Bot",
+                'video_id':'90z0yErFAZM',
+                "description":"Current affairs bot for competitive academy"},
             ]
         }
     }
