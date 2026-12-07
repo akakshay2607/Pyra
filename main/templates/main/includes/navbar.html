@@ -1,20 +1,29 @@
-<header class="pyra-nav">
+{% load static %}
+<header class="pyra-nav" id="siteNav">
   <div class="nav-container">
-    <a class="logo" href="/">Pyra</a>
+    <a class="logo" href="{% url 'home' %}">
+      <img src="{% static 'main/images/pyra.webp' %}" alt="Pyra" width="36" height="36">
+      <span>Pyra</span>
+    </a>
 
-    <!-- hamburger MUST have id="navToggle" -->
-    <button class="hamburger" id="navToggle" aria-label="Menu">
+    <button class="hamburger" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span class="bar"></span>
       <span class="bar"></span>
       <span class="bar"></span>
     </button>
 
-    <!-- nav MUST have id="navLinks" -->
     <nav class="nav-links" id="navLinks">
       <ul>
         <li><a href="{% url 'services' %}">Services</a></li>
-        <li><a href="{% url 'about' %}">About&nbsp;Us</a></li>
-        <li><a href="{% url 'contact' %}">Contact&nbsp;Us</a></li>
+        <li class="has-sub">
+          <a href="{% url 'home' %}#products">Products</a>
+          <ul class="sub-nav">
+            <li><a href="{% url 'product_detail' 'flipkart-bulk-order-automation' %}">Flipkart automation</a></li>
+            <li><a href="{% url 'product_detail' 'instagram-comment-scraper' %}">Instagram scraper</a></li>
+          </ul>
+        </li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a class="nav-cta" href="{% url 'contact' %}">Contact</a></li>
       </ul>
     </nav>
   </div>

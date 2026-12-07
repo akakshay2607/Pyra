@@ -1,10 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Services – Pyra{% endblock title %}
 {% block styles %}
   <link rel="stylesheet" href="{% static 'main/services.css' %}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 {% endblock styles %}
 {% block content %}
 <!-- Floating particles background -->
@@ -114,7 +111,7 @@
           <li><i class="fas fa-check-circle"></i> CI/CD & cloud setup from day 1</li>
           <li><i class="fas fa-check-circle"></i> Post-launch scaling roadmap</li>
         </ul>
-        <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        <a href="{% url 'service_detail' 'mvp-kick-start' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
       </div>
     </article>
   </section>
@@ -139,45 +136,5 @@
   </section>
 </main>
 
-<footer>
-  <p>&copy; 2023 Pyra Technologies LLC. All rights reserved.</p>
-</footer>
 
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  // Initialize AOS
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-  });
-
-  // Create floating particles
-  document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      // Random size between 3px and 8px
-      const size = Math.random() * 5 + 3;
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
-      
-      // Random animation duration
-      particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
-      particle.style.animationDelay = `${Math.random() * 5}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-  });
-</script>
 {% endblock content %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'main/index.css' %}">
+  <link rel="stylesheet" href="{% static 'main/service_detail.css' %}">
+{% endblock styles %}
+{% block content %}
+{% if breadcrumbs %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  {% for crumb in breadcrumbs %}
+    {% if forloop.last %}
+      <span>{{ crumb.name }}</span>
+    {% else %}
+      <a href="{{ crumb.path }}">{{ crumb.name }}</a> /
+    {% endif %}
+  {% endfor %}
+</nav>
+{% endif %}
+
+<section class="service-hero product-hero">
+  <div class="hero-bg">
+    <div class="gradient-circle"></div>
+    <div class="gradient-circle"></div>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow">{{ product.eyebrow }}</p>
+    <h1>{{ product.title }}</h1>
+    <p>{{ product.summary }}</p>
+    <div class="hero-actions">
+      <a href="{% url 'contact' %}" class="btn-primary"><span>Ask about this product</span></a>
+      {% if product.video_url %}
+      <a href="{{ product.video_url }}" class="btn-secondary" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="service-details">
+  <div class="container">
+    <div class="details-content">
+      <h2>Overview</h2>
+      <p>{{ product.description }}</p>
+
+      <div class="features-section">
+        <h3>Highlights</h3>
+        <div class="features-grid">
+          {% for item in product.highlights %}
+          <div class="feature-card" data-reveal>
+            <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+            <h4>{{ item }}</h4>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if product.video_id %}
+      <div class="showcase-section">
+        <h3>Demo</h3>
+        <div class="projects-grid">
+          <div class="project-card" data-reveal>
+            <a href="{{ product.video_url }}" target="_blank" rel="noopener noreferrer" class="project-link">
+              <div class="project-image">
+                <img src="https://img.youtube.com/vi/{{ product.video_id }}/hqdefault.jpg" alt="{{ product.title }} demo video" width="480" height="360" loading="lazy">
+                <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+              </div>
+              <div class="project-info">
+                <h4>{{ product.title }} demo</h4>
+                <p>Watch the walkthrough on YouTube, then get in touch if you want this set up for your workflow.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="cta-section">
+        <h3>Want this for your team?</h3>
+        <p>Tell Akshay what you need and we will reply within 24 hours.</p>
+        <a href="{% url 'contact' %}" class="btn-primary"><span>Get in touch</span></a>
+        {% if product.related_service %}
+        <p style="margin-top:1rem;"><a class="service-link" href="{% url 'service_detail' product.related_service %}">Related: {{ product.related_label }} <i class="fas fa-arrow-right"></i></a></p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -4,7 +4,7 @@
   --accent-glow: #ffcc70;
   --radius: 8px;
   --max-width: 1100px;
-  --font: 'Poppins', sans-serif;
+  --font: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {

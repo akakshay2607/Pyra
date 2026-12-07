@@ -1,132 +1,144 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Pyra – Custom Software Solutions{% endblock title %}
 {% block styles %}
   <link rel="stylesheet" href="{% static 'main/index.css' %}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 {% endblock styles %}
 {% block content %}
-<!-- Floating particles background -->
-<div class="particles-container" id="particles"></div>
-<!-- HERO -->
 <section class="hero">
   <div class="hero-bg">
+    <div class="hero-grid"></div>
     <div class="gradient-circle"></div>
     <div class="gradient-circle"></div>
     <div class="gradient-circle"></div>
   </div>
   <div class="hero-content">
-    <h1>We build software that <span class="gradient-text">fits&nbsp;perfectly</span>.</h1>
-    <p>From MVP to enterprise, Pyra delivers custom web apps, desktop tools & automation that grow with your business.</p>
-    <a href="{% url 'contact' %}" class="btn-primary">
-      <span>Start a project</span>
-      <div class="btn-icon">
-        <i class="fas fa-rocket"></i>
-      </div>
-    </a>
-  </div>
-  <div class="hero-indicator">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services">
-  <div class="section-header">
-    <h2 class="section-title">What we do</h2>
-    <div class="section-divider">
-      <span></span>
-      <span></span>
-      <span></span>
+    <p class="eyebrow">Akshay Kumbhar · Python specialist in India</p>
+    <h1>Python automation and web scraping, <span class="gradient-text">built for your workflow</span>.</h1>
+    <p>From scraping and API integrations to Telegram bots and PySide6 desktop apps, Pyra builds tools that take repetitive work off your plate.</p>
+    <div class="hero-actions">
+      <a href="{% url 'contact' %}" class="btn-primary">
+        <span>Start a project</span>
+        <div class="btn-icon"><i class="fas fa-rocket"></i></div>
+      </a>
+      <a href="#products" class="btn-secondary">See products</a>
     </div>
   </div>
+  <div class="hero-indicator" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-header">
+    <h2 class="section-title">What I do</h2>
+    <div class="section-divider"><span></span><span></span><span></span></div>
+  </div>
+  <p class="section-intro">Custom software with a focus on Python automation, data, and desktop tools. Pick a service to see how it works.</p>
   <div class="service-grid">
-    <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-      <div class="service-icon">
-        <div class="icon-bg">
-          <i class="fas fa-laptop-code"></i>
-        </div>
-      </div>
+    <article class="service-card" data-reveal>
+      <div class="service-icon"><div class="icon-bg"><i class="fas fa-robot"></i></div></div>
+      <h3>Automation &amp; AI</h3>
+      <p>Scripts, bots and ML models that save hours every day.</p>
+      <a href="{% url 'service_detail' 'automation-ai' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+    </article>
+    <article class="service-card" data-reveal>
+      <div class="service-icon"><div class="icon-bg"><i class="fas fa-database"></i></div></div>
+      <h3>Data Scraping &amp; Mining</h3>
+      <p>Desktop apps that scrape, clean, and mine data without coding.</p>
+      <a href="{% url 'service_detail' 'data-scraping-mining' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+    </article>
+    <article class="service-card" data-reveal>
+      <div class="service-icon"><div class="icon-bg"><i class="fas fa-desktop"></i></div></div>
+      <h3>Custom Desktop Software</h3>
+      <p>Tools (Tkinter / PyQt / PySide6) that run offline and online.</p>
+      <a href="{% url 'service_detail' 'desktop-software' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+    </article>
+    <article class="service-card" data-reveal>
+      <div class="service-icon"><div class="icon-bg"><i class="fas fa-laptop-code"></i></div></div>
       <h3>Custom Web Apps</h3>
       <p>Scalable Django solutions built for your exact workflow.</p>
-      <a href="{% url "service_detail" 'custom-web-applications' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-      <div class="service-icon">
-        <div class="icon-bg">
-          <i class="fas fa-desktop"></i>
-        </div>
-      </div>
-      <h3>Custom Desktop Software</h3>
-      <p>Tools (Tkinter / PyQt / PySide6) that run offline & online.</p>
-      <a href="{% url "service_detail" 'desktop-software' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-      <div class="service-icon">
-        <div class="icon-bg">
-          <i class="fas fa-robot"></i>
-        </div>
-      </div>
-      <h3>Automation & AI</h3>
-      <p>Scripts, bots & ML models that save hours every day.</p>
-      <a href="{% url "service_detail" 'automation-ai' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="service-card" data-aos="fade-up" data-aos-delay="400">
-      <div class="service-icon">
-        <div class="icon-bg">
-          <i class="fas fa-database"></i>
-        </div>
-      </div>
-      <h3>Data Scraping & Mining</h3>
-      <p>Desktop apps that scrape, clean, and mine data without coding.</p>
-      <a href="{% url "service_detail" 'data-scraping-mining' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="service-card" data-aos="fade-up" data-aos-delay="500">
-      <div class="service-icon">
-        <div class="icon-bg">
-          <i class="fas fa-mobile-alt"></i>
-        </div>
-      </div>
+      <a href="{% url 'service_detail' 'custom-web-applications' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+    </article>
+    <article class="service-card" data-reveal>
+      <div class="service-icon"><div class="icon-bg"><i class="fas fa-comments"></i></div></div>
+      <h3>Custom Telegram Bots</h3>
+      <p>Telegram bots using the Telegram API, built around your process.</p>
+      <a href="{% url 'service_detail' 'telegram-bots' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+    </article>
+    <article class="service-card" data-reveal>
+      <div class="service-icon"><div class="icon-bg"><i class="fas fa-mobile-alt"></i></div></div>
       <h3>Android Automation via ADB</h3>
       <p>Lightweight apps that hide ADB behind a clean GUI.</p>
-      <a href="{% url "service_detail" 'android-automation' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="service-card" data-aos="fade-up" data-aos-delay="600">
-      <div class="service-icon">
-        <div class="icon-bg">
-          <i class="fas fa-comments"></i>
-        </div>
-      </div>
-      <h3>Custom Telegram Bots</h3>
-      <p>Telegram Bots (using telegramAPI) as per your needs!</p>
-      <a href="{% url "service_detail" 'telegram-bots' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-    </div>
+      <a href="{% url 'service_detail' 'android-automation' %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+    </article>
   </div>
 </section>
 
-<!-- LATEST PROJECT -->
+<section class="products" id="products">
+  <div class="section-header">
+    <h2 class="section-title">Products</h2>
+    <div class="section-divider"><span></span><span></span><span></span></div>
+  </div>
+  <p class="section-intro">Ready-to-discuss desktop tools for e-commerce and social workflows.</p>
+  <div class="product-grid">
+    <article class="product-card" data-reveal>
+      <a href="{% url 'product_detail' 'flipkart-bulk-order-automation' %}" class="media" aria-label="Watch the Flipkart automation demo">
+        <img src="https://img.youtube.com/vi/ATj9ogKyYDc/hqdefault.jpg" alt="Flipkart bulk-order automation demo video" width="480" height="360" loading="lazy">
+        <span class="play-badge" aria-hidden="true"><i class="fas fa-play-circle"></i></span>
+      </a>
+      <div class="body">
+        <h3>Flipkart bulk-order automation</h3>
+        <p>A Python desktop app that places repeat Flipkart orders for you, with logging and retries.</p>
+        <a href="{% url 'product_detail' 'flipkart-bulk-order-automation' %}" class="service-link">View product <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+    <article class="product-card" data-reveal>
+      <div class="media" style="display:grid;place-items:center;background:linear-gradient(135deg,#2a1650,#0d1b2a);">
+        <i class="fab fa-instagram" style="font-size:3.5rem;color:#ffcc70;" aria-hidden="true"></i>
+      </div>
+      <div class="body">
+        <h3>Instagram comment scraper</h3>
+        <p>A custom Python desktop app that collects Instagram comments for research and workflows.</p>
+        <a href="{% url 'product_detail' 'instagram-comment-scraper' %}" class="service-link">View product <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="section-header">
+    <h2 class="section-title">A result already delivered</h2>
+    <div class="section-divider"><span></span><span></span><span></span></div>
+  </div>
+  <div class="results-grid">
+    <article class="result-card" data-reveal>
+      <div class="figure"><span data-count="15">15</span> min</div>
+      <p>InvoiceFlow cut billing time from 6 hours to 15 minutes for a local logistics company, using AI-driven OCR and auto-matching.</p>
+    </article>
+    <article class="result-card" data-reveal>
+      <div class="figure"><span data-count="24">24</span> h</div>
+      <p>Tell us about a project and we aim to get back to you within 24 hours.</p>
+    </article>
+  </div>
+</section>
+
 <section class="latest-project">
   <div class="project-bg">
     <div class="project-shape"></div>
     <div class="project-shape"></div>
   </div>
   <div class="container">
-    <div class="lp-text" data-aos="fade-right">
+    <div class="lp-text" data-reveal="left">
       <h2>Latest launch</h2>
       <h3>InvoiceFlow</h3>
-      <p>Built for a local logistics company, InvoiceFlow cut billing time from 6 hours to 15 minutes with AI-driven OCR & auto-matching.</p>
-      <a href="#" class="link-arrow">See more work <i class="fas fa-arrow-right"></i></a>
+      <p>Built for a local logistics company, InvoiceFlow cut billing time from 6 hours to 15 minutes with AI-driven OCR and auto-matching.</p>
+      <a href="{% url 'service_detail' 'desktop-software' %}" class="link-arrow">See more desktop work <i class="fas fa-arrow-right"></i></a>
     </div>
-    <div class="lp-img" data-aos="fade-left">
+    <div class="lp-img" data-reveal="right">
       <div class="img-container">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=60" alt="InvoiceFlow dashboard">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=800&amp;q=60" alt="InvoiceFlow dashboard illustration" width="800" height="533" loading="lazy">
         <div class="img-overlay">
           <div class="overlay-content">
-            <h4>InvoiceFlow</h4>
-            <p>AI-Powered Billing Solution</p>
+            <h3>InvoiceFlow</h3>
+            <p>AI-powered billing solution</p>
           </div>
         </div>
       </div>
@@ -134,7 +146,6 @@
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta">
   <div class="cta-bg">
     <div class="cta-shape"></div>
@@ -143,84 +154,11 @@
   </div>
   <div class="cta-content">
     <h2>Ready to start?</h2>
-    <p>Tell us about your idea and get a free roadmap in 24 h.</p>
+    <p>Tell us about your idea and get a free roadmap in 24 hours.</p>
     <a href="{% url 'contact' %}" class="btn-primary">
       <span>Get in touch</span>
-      <div class="btn-icon">
-        <i class="fas fa-paper-plane"></i>
-      </div>
+      <div class="btn-icon"><i class="fas fa-paper-plane"></i></div>
     </a>
   </div>
 </section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-content">
-    <p>&copy; 2023 Pyra. All rights reserved.</p>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/pyra-a6b5222a5/" class="social-link"><i class="fab fa-linkedin"></i></a>
-    </div>
-  </div>
-</footer>
-
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  // Initialize AOS
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-  });
-
-  // Create floating particles
-  document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      // Random size between 3px and 8px
-      const size = Math.random() * 5 + 3;
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
-      
-      // Random animation duration
-      particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
-      particle.style.animationDelay = `${Math.random() * 5}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-  });
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Pyra",
-  "url": "https://pyra.online",
-  "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/pyra.jpeg' %}",
-  "description": "Custom software solutions tailored to your business needs",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Near Z.P.School Junekhed",
-    "addressLocality": "Isla,pur",
-    "addressRegion": "Maharashtra",
-    "postalCode": "416313",
-    "addressCountry": "India"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+919011755578",
-    "contactType": "customer service"
-  }
-}
-</script>]
 {% endblock content %}

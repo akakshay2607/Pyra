@@ -1,10 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}About Pyra | Custom Software Solutions{% endblock title %}  
 {% block styles %}
-  <link rel="stylesheet" href="{% static "main/about.css" %}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'main/about.css' %}">
 {% endblock styles %}  
 {% block content %}
 <!-- Floating particles background -->
@@ -19,7 +16,7 @@
   </div>
   <div class="hero-content">
     <h1>We are <span class="gradient-text">Pyra</span></h1>
-    <p>A boutique team crafting tailor-made software solutions that ignite growth.</p>
+    <p>Pyra is led by Akshay Kumbhar, a Python automation specialist based in Maharashtra, India.</p>
     <div class="hero-indicator">
       <span></span>
       <span></span>
@@ -39,7 +36,7 @@
     </div>
     <div class="story-img" data-aos="fade-left">
       <div class="img-container">
-        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=60" alt="Pyra team collaborating">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=60" alt="Developers collaborating at a desk" width="800" height="533" loading="lazy">
         <div class="img-overlay">
           <div class="overlay-icon">
             <i class="fas fa-users"></i>
@@ -55,7 +52,7 @@
     </div>
     <div class="story-img" data-aos="fade-left">
       <div class="img-container">
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=60" alt="Pyra team collaborating">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=60" alt="Person working on a laptop" width="800" height="533" loading="lazy">
         <div class="img-overlay">
           <div class="overlay-icon">
             <i class="fas fa-fire"></i>
@@ -112,7 +109,7 @@
       </div>
       <p class="quote">"We worked with Pyra, led by Akshay, to automate critical parts of our workflow, especially around data structuring with Python. Their automation-first approach and strong technical skills helped us save hours of manual work, reduce errors, and speed up our entire process. What really stood out was their ability to understand our business needs and translate them into clean, scalable solutions. Pyra’s been a fantastic tech partner as we build for scale."</p>
       <footer class="author">
-        <img src="https://equisights.com/wp-content/uploads/2024/07/Profile-Picture-Parth--e1721740606818.png" alt="Parth T">
+        <div class="avatar" aria-hidden="true">PT</div>
         <div>
           <span class="name">Parth T</span>
           <span class="role">Equisights Research (USA | Canada | India)</span>
@@ -126,7 +123,7 @@
       </div>
       <p class="quote">"Akshay is an automation expert who always delivers quality work on time and within budget. I’ve been working with him for a year, and he is reliable, professional, and highly skilled. Highly recommended!"</p>
       <footer class="author">
-        <img src="https://media.licdn.com/dms/image/v2/D4D03AQEYuxxpPoIByQ/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1703658146430?e=1756944000&v=beta&t=YC43w8FLo57iQ15G7ux0ePjHRQIZFfOj9MLeOGdyCHo" alt="Parth T">
+        <div class="avatar" aria-hidden="true">RS</div>
         <div>
           <span class="name">Rajat Sharma</span>
           <span class="role">RKS Analytics, Bihar</span>
@@ -172,7 +169,7 @@
       </div>
       <p class="quote">"brilliant work, will use again. highly reccomended from the UK.Very professional"</p>
       <footer class="author">
-        <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/ebcbd7057854f68346c09378fb8c5b55-1666095400040/2da15c92-49af-4c3c-a2a8-fa1741315c1d.jpg" alt="Sarah Lim">
+        <div class="avatar" aria-hidden="true">F</div>
         <div>
           <span class="name">Fesss</span>
           <span class="role">Digital, NFT artist, USA</span>
@@ -195,7 +192,7 @@
   <div class="team-grid">
     <div class="team-card" data-aos="zoom-in">
       <div class="img-container">
-        <img src="https://media.licdn.com/dms/image/v2/D4D03AQFLrV3MjVE9wA/profile-displayphoto-scale_200_200/B4DZve4YIHHYAY-/0/1768970882255?e=1776297600&v=beta&t=qlSKF0S0kGi_fTwfZhhjqoojtbDD4QbM64VE4UHzDsY" alt="Akshay Kumbhar">
+        <div class="avatar" aria-hidden="true" style="width:100%;height:100%;border-radius:16px;font-size:2.5rem;">AK</div>
         <div class="img-overlay">
           <div class="social-icons">
             <a href="https://www.linkedin.com/in/akshay-kumbhar-2bb190212/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
@@ -209,51 +206,5 @@
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="footer-content">
-    <p>© 2023 Pyra. All rights reserved.</p>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/akshaykumbbhar/" class="social-link"><i class="fab fa-linkedin"></i></a>
-    </div>
-  </div>
-</footer>
 
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  // Initialize AOS
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-  });
-
-  // Create floating particles
-  document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      // Random size between 3px and 8px
-      const size = Math.random() * 5 + 3;
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
-      
-      // Random animation duration
-      particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
-      particle.style.animationDelay = `${Math.random() * 5}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-  });
-</script>
 {% endblock content %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'main/index.css' %}">
+{% endblock styles %}
+{% block content %}
+<article class="legal-page">
+{% if legal_kind == "privacy" %}
+  <h1>Privacy Policy</h1>
+  <p>This policy explains how Pyra, led by Akshay Kumbhar in Maharashtra, India, handles information you share through pyra.online. Last updated 7 December 2026.</p>
+
+  <h2>Who we are</h2>
+  <p>Pyra is a software practice offering custom web apps, desktop tools, automation, and scraping services. You can contact us at <a href="mailto:connect@pyra.online">connect@pyra.online</a> or +91 9011755578.</p>
+
+  <h2>What we collect</h2>
+  <p>If you use the contact form, we collect the name, email address, mobile number, and message you submit, so we can reply to your enquiry. Server logs may also include standard technical data such as your IP address and browser type.</p>
+
+  <h2>How we use it</h2>
+  <p>We use that information to respond to you, discuss a project, and keep a record of the conversation. We do not sell your details. Form notices may be forwarded to our inbox or messaging tools so we can reply promptly.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep enquiry details for as long as needed to handle your request and any follow-up work you agree to, then delete or archive them when they are no longer needed.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us to correct or delete the contact information you sent by emailing <a href="mailto:connect@pyra.online">connect@pyra.online</a>.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we will update this page. If you have questions, please write to us before sending personal information you are not comfortable sharing.</p>
+{% else %}
+  <h1>Terms of Service</h1>
+  <p>These terms cover your use of pyra.online and project work you hire Pyra (Akshay Kumbhar) to do. Last updated 7 December 2026.</p>
+
+  <h2>The website</h2>
+  <p>The site is provided so you can learn about our services and get in touch. Content is for general information and may change as services change. We take care to keep the site available, but we cannot promise it will be uninterrupted.</p>
+
+  <h2>Project work</h2>
+  <p>Custom software, automation, and scraping work is agreed in writing (including email) before it starts. Scope, timeline, fees, and payment terms are those we confirm with you. Unless we agree otherwise, you own the deliverables we build for you once agreed invoices are paid, and we retain the right to reuse general methods and tools that were not unique to your project.</p>
+
+  <h2>Your responsibilities</h2>
+  <p>You are responsible for providing accurate briefs, lawful access to any systems or data we are asked to work with, and for using the work we deliver in line with the law and the terms of third-party platforms.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href="mailto:connect@pyra.online">connect@pyra.online</a>, Maharashtra, India.</p>
+{% endif %}
+</article>
+{% endblock %}

@@ -1,11 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{{ service.title }} – Pyra{% endblock title %}
 {% block styles %}
 {% load custom_filters %}
   <link rel="stylesheet" href="{% static 'main/service_detail.css' %}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 {% endblock styles %}
 {% block content %}
 <!-- Floating particles background -->
@@ -132,7 +129,7 @@
           <div class="project-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
             <a href="https://www.youtube.com/watch?v={{ video.video_id }}" target="_blank" class="project-link">
               <div class="project-image">
-                <img src="https://img.youtube.com/vi/{{ video.video_id }}/maxresdefault.jpg" alt="{{ video.title }}" onerror="this.src='https://img.youtube.com/vi/{{ video.video_id }}/hqdefault.jpg'">
+                <img src="https://img.youtube.com/vi/{{ video.video_id }}/hqdefault.jpg" alt="{{ video.title }}" width="480" height="360" loading="lazy">
                 <div class="play-overlay">
                   <i class="fas fa-play-circle"></i>
                 </div>
@@ -167,91 +164,24 @@
   <div class="container">
     <div class="section-header">
       <h2>Other Services</h2>
-      <div class="section-divider">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <div class="section-divider"><span></span><span></span><span></span></div>
     </div>
-    
     <div class="services-grid">
-      <div class="service-card" data-aos="fade-up">
-        <div class="service-icon">
-          <div class="icon-bg">
-            <i class="fas fa-laptop-code"></i>
-          </div>
-        </div>
-        <h3>Custom Web Applications</h3>
-        <p>Scalable Django solutions built for your exact workflow.</p>
-        <a href="{% url 'service_detail' 'custom-web-applications' %}" class="service-link">
-          Learn more <i class="fas fa-arrow-right"></i>
-        </a>
+      {% for item in related_services %}
+      <div class="service-card" data-reveal>
+        <div class="service-icon"><div class="icon-bg"><i class="{{ item.icon }}"></i></div></div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+        <a href="{% url 'service_detail' item.slug %}" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
       </div>
-      
-      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="service-icon">
-          <div class="icon-bg">
-            <i class="fas fa-desktop"></i>
-          </div>
-        </div>
-        <h3>Desktop Software</h3>
-        <p>Tools (Tkinter / PyQt / PySide6) that run offline & online.</p>
-        <a href="{% url 'service_detail' 'desktop-software' %}" class="service-link">
-          Learn more <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-      
-      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="service-icon">
-          <div class="icon-bg">
-            <i class="fas fa-robot"></i>
-          </div>
-        </div>
-        <h3>Automation & AI</h3>
-        <p>Scripts, bots & ML models that save hours every day.</p>
-        <a href="{% url 'service_detail' 'automation-ai' %}" class="service-link">
-          Learn more <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
+      {% endfor %}
     </div>
+    <p style="text-align:center;margin-top:1.5rem;">
+      <a class="service-link" href="{% url 'product_detail' 'flipkart-bulk-order-automation' %}">Flipkart bulk-order automation</a>
+      ·
+      <a class="service-link" href="{% url 'product_detail' 'instagram-comment-scraper' %}">Instagram comment scraper</a>
+    </p>
   </div>
 </section>
 
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  // Initialize AOS
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-  });
-
-  // Create floating particles
-  document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      // Random size between 3px and 8px
-      const size = Math.random() * 5 + 3;
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
-      
-      // Random animation duration
-      particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
-      particle.style.animationDelay = `${Math.random() * 5}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-  });
-</script>
 {% endblock content %}

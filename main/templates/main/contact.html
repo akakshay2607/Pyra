@@ -1,12 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}
-Contact – Pyra
-{% endblock title %}
 {% block styles %}
   <link rel="stylesheet" href="{% static 'main/contact.css' %}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 {% endblock styles %}
 {% block content %}
 <!-- Floating particles background -->
@@ -106,59 +101,13 @@ Contact – Pyra
       <div class="social-section">
         <h4>Connect with us</h4>
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/pyra-a6b5222a5/" class="social-link"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/akshay-kumbhar-2bb190212/" class="social-link"><i class="fab fa-linkedin"></i></a>
         </div>
       </div>
     </aside>
   </section>
 </main>
 
-<footer class="simple-footer">
-  <div class="footer-content">
-    <p>&copy; 2023 Pyra Technologies LLC</p>
-    <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-  </div>
-</footer>
 
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  // Initialize AOS
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-  });
-
-  // Create floating particles
-  document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      // Random size between 3px and 8px
-      const size = Math.random() * 5 + 3;
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
-      
-      // Random animation duration
-      particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
-      particle.style.animationDelay = `${Math.random() * 5}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-  });
-</script>
 <script src="{% static 'main/js/contact.js' %}"></script>
 {% endblock content %}

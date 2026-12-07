@@ -1,64 +1,147 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
-    <head>
-        <!-- Basic Meta Tags -->
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Pyra – Custom Software Solutions</title>
-        
-        <!-- Standard Meta Description -->
-        <meta name="description" content="Pyra provides custom software solutions tailored to your business needs. Expert development in web, mobile, and enterprise applications.">
-        
-        <!-- Open Graph Tags (for social media) -->
-        <meta property="og:title" content="Pyra – Custom Software Solutions">
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://pyra.online">
-        <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/pyra.jpeg' %}">
-        <meta property="og:description" content="Pyra provides custom software solutions tailored to your business needs.">
-        
-        <!-- Twitter Card Tags -->
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Pyra – Custom Software Solutions">
-        <meta name="twitter:description" content="Pyra provides custom software solutions tailored to your business needs.">
-        <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/pyra.jpeg' %}">
-        <link rel="stylesheet" href="{% static 'main/navbar.css' %}">
-        <link rel="icon" type="image/jpeg" href="{% static 'main/images/pyra.jpeg' %}">
-        <!-- Structured Data for Google -->
-        {% block styles %}{% endblock styles %}
-        {% block structured_data %}
-            <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "name": "Pyra",
-                "url": "https://pyra.online",
-                "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/pyra.jpeg' %}",
-                "description": "Custom software solutions tailored to your business needs"
-            }
-            </script>
-            <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "Pyra",
-                "url": "https://pyra.online",
-                "publisher": {
-                "@type": "Organization",
-                "name": "Pyra",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/pyra.jpeg' %}"
-                }
-                }
-            }
-            </script>
-        {% endblock %}
-    </head>
-    <body>
-        {% include "main/includes/navbar.html" %}
-        {% comment %} <h1>Hello, world!</h1> {% endcomment %}
-        <script src="{% static 'main/js/nav.js' %}" defer></script>
-        {% block content %}{% endblock %}
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ seo_title|default:"Python Automation & Scraping Freelancer, India | Pyra" }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ seo_description|default:"Hire Akshay Kumbhar at Pyra for Python web scraping, API integrations, Telegram bots, and PySide6 desktop apps. Based in Maharashtra, serving clients worldwide." }}{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}{% if canonical_url %}{{ canonical_url }}{% else %}https://pyra.online{{ request.path }}{% endif %}{% endblock %}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyra">
+  <meta property="og:title" content="{% block og_title %}{{ seo_title|default:"Python Automation & Scraping Freelancer, India | Pyra" }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ seo_description|default:"Hire Akshay Kumbhar at Pyra for Python web scraping, API integrations, Telegram bots, and PySide6 desktop apps. Based in Maharashtra, serving clients worldwide." }}{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}{{ canonical_url|default:request.build_absolute_uri }}{% endblock %}">
+  <meta property="og:image" content="https://pyra.online{% static 'main/images/pyra.webp' %}">
+  <meta property="og:image:alt" content="Pyra logo">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ seo_title|default:"Python Automation & Scraping Freelancer, India | Pyra" }}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ seo_description|default:"Hire Akshay Kumbhar at Pyra for Python web scraping, API integrations, Telegram bots, and PySide6 desktop apps. Based in Maharashtra, serving clients worldwide." }}{% endblock %}">
+  <meta name="twitter:image" content="https://pyra.online{% static 'main/images/pyra.webp' %}">
+
+  <link rel="icon" href="{% static 'main/images/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'main/images/favicon-32.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'main/images/apple-touch-icon.png' %}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  <link rel="stylesheet" href="{% static 'main/navbar.css' %}">
+  {% block styles %}{% endblock styles %}
+  <link rel="stylesheet" href="{% static 'main/theme.css' %}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pyra.online/#organization",
+        "name": "Pyra",
+        "url": "https://pyra.online",
+        "logo": "https://pyra.online{% static 'main/images/pyra.webp' %}",
+        "description": "Pyra delivers custom web apps, desktop tools, and automation that grow with your business.",
+        "foundingDate": "2023",
+        "founder": { "@id": "https://pyra.online/#akshay-kumbhar" },
+        "email": "connect@pyra.online",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Near Z.P.School Junekhed",
+          "addressLocality": "Islampur",
+          "addressRegion": "Maharashtra",
+          "postalCode": "416313",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+919011755578",
+          "email": "connect@pyra.online",
+          "contactType": "customer service"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/akshay-kumbhar-2bb190212/",
+          "https://github.com/akakshay2607"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pyra.online/#akshay-kumbhar",
+        "name": "Akshay Kumbhar",
+        "jobTitle": "Founder",
+        "url": "https://pyra.online/about/",
+        "worksFor": { "@id": "https://pyra.online/#organization" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/akshay-kumbhar-2bb190212/",
+          "https://github.com/akakshay2607"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://pyra.online/#service",
+        "name": "Pyra",
+        "url": "https://pyra.online",
+        "image": "https://pyra.online{% static 'main/images/pyra.webp' %}",
+        "description": "Python automation, web scraping, API integrations, Telegram bots, and PySide6 desktop apps by Akshay Kumbhar.",
+        "provider": { "@id": "https://pyra.online/#akshay-kumbhar" },
+        "areaServed": "IN",
+        "email": "connect@pyra.online",
+        "telephone": "+919011755578",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Islampur",
+          "addressRegion": "Maharashtra",
+          "postalCode": "416313",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pyra.online/#website",
+        "name": "Pyra",
+        "url": "https://pyra.online",
+        "publisher": { "@id": "https://pyra.online/#organization" }
+      }
+    ]
+  }
+  </script>
+  {% if breadcrumbs %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {% for crumb in breadcrumbs %}
+      {
+        "@type": "ListItem",
+        "position": {{ forloop.counter }},
+        "name": "{{ crumb.name|escapejs }}",
+        "item": "https://pyra.online{{ crumb.path }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+  {% endif %}
+  {% block structured_data %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "main/includes/navbar.html" %}
+  <div id="main">
+    {% block content %}{% endblock %}
+  </div>
+  {% include "main/includes/footer.html" %}
+  <script src="{% static 'main/js/nav.js' %}" defer></script>
+  <script src="{% static 'main/js/ui.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
 </html>

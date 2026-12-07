@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong | Pyra{% endblock %}
+{% block meta_description %}Pyra ran into a server error. Please try again or email connect@pyra.online.{% endblock %}
+{% block structured_data %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block content %}
+<section class="error-page">
+  <p class="eyebrow">500</p>
+  <h1>Something went wrong on our side.</h1>
+  <p>Please try again in a moment, or email <a href="mailto:connect@pyra.online">connect@pyra.online</a>.</p>
+  <div class="hero-actions" style="justify-content:flex-start;">
+    <a class="btn-primary" href="{% url 'home' %}"><span>Go home</span></a>
+    <a class="btn-secondary" href="{% url 'contact' %}">Contact</a>
+  </div>
+</section>
+{% endblock %}
