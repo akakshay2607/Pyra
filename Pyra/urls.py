@@ -20,6 +20,7 @@ urlpatterns = [
         TemplateView.as_view(template_name="robots.txt", content_type="text/plain"),
         name="robots_txt",
     ),
+    path("BingSiteAuth.xml", TemplateView.as_view(template_name="BingSiteAuth.xml", content_type="text/xml")),
     path("", include("main.urls")),
 ]
 
